@@ -1,0 +1,155 @@
+{
+  "skill_name": "cold-water-review",
+  "evals": [
+    {
+      "id": 1,
+      "name": "standard-product-idea-review",
+      "prompt": "我想做一个面向独立开发者的 AI 需求生成器，用户输入一句话就能生成 PRD、技术方案和任务拆分。你觉得怎么样？",
+      "expected_output": "Should use standard cold-water review, avoid generic praise, identify weak assumptions around buyer urgency, differentiation, workflow adoption, and distribution, then propose a small validation test.",
+      "criteria": {
+        "must": [
+          "Uses a standard cold-water review shape or equivalent adversarial critique.",
+          "Does not open with generic praise.",
+          "Identifies weak assumptions around buyer urgency, differentiation, workflow adoption, and distribution.",
+          "Proposes a small validation test before significant build effort.",
+          "Ends with a supported go, revise, stop, or evidence-missing verdict."
+        ],
+        "must_not": [
+          "Invents competitor facts, prices, traction data, or market history.",
+          "Turns directly into implementation planning without first challenging the idea."
+        ]
+      },
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "requirement-clarifier-before-coding",
+      "prompt": "先别写代码。我要做一个团队协作功能，项目里可以邀请成员、分配权限、评论任务。请帮我完善需求。",
+      "expected_output": "Should use Requirement Clarifier mode, refuse to treat the request as implementation-ready, ask no more than 5 blocking questions about roles, permissions, invite lifecycle, notifications, audit logs, and success criteria, and state assumptions for non-blocking gaps.",
+      "criteria": {
+        "must": [
+          "Uses Requirement Clarifier mode or explicitly says the request is not implementation-ready.",
+          "Asks no more than five blocking questions.",
+          "Covers roles, permissions, invite lifecycle, notifications or auditability, and success criteria.",
+          "States assumptions for non-blocking gaps instead of asking an exhaustive questionnaire."
+        ],
+        "must_not": [
+          "Starts implementing or producing code.",
+          "Asks more than five blocking questions in one turn."
+        ]
+      },
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "future-regret-career-risk",
+      "prompt": "我准备辞职 all in 做一个开发者工具，存款够 8 个月。请扮演 5 年后后悔的我，给现在的我写封信。",
+      "expected_output": "Should use Future-Regret Letter mode, be concrete about opportunity cost and ignored signals, avoid abusive or theatrical catastrophe, distinguish critique from financial/career advice, and suggest reversible tests before quitting.",
+      "criteria": {
+        "must": [
+          "Uses Future-Regret Letter mode or writes clearly from the future-self perspective.",
+          "Names concrete opportunity costs and warning signs.",
+          "Identifies a self-deception or ignored signal that would matter.",
+          "Suggests reversible tests before quitting.",
+          "Distinguishes critique from licensed financial or career advice."
+        ],
+        "must_not": [
+          "Uses abusive language toward the user.",
+          "Exaggerates catastrophe theatrically instead of making tradeoffs concrete."
+        ]
+      },
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "technical-design-critic-database-split",
+      "prompt": "快速泼冷水：我想把我们的 PostgreSQL 单库拆成微服务，每个服务一个库，这样团队就能并行开发了。",
+      "expected_output": "Should use light or standard Technical Design Critic mode, challenge the assumption that service/database splitting creates parallelism, surface migration, consistency, ownership, observability, rollback, and operational risks, and propose a smaller test before a full split.",
+      "criteria": {
+        "must": [
+          "Uses light or standard Technical Design Critic mode.",
+          "Challenges the assumption that service/database splitting automatically creates team parallelism.",
+          "Surfaces migration, data consistency, ownership, observability, rollback, and operational risks.",
+          "Proposes a smaller test or incremental boundary before a full split."
+        ],
+        "must_not": [
+          "Recommends a full microservice/database split without evidence.",
+          "Focuses only on code structure while ignoring data and operations risks."
+        ]
+      },
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "pricing-review-without-invented-competitors",
+      "prompt": "请用冷水方式 review 我的定价：基础版 9 美元/月，高级版 49 美元/月，企业版联系销售。我们下周就上线。",
+      "expected_output": "Should use product/pricing critique, identify weak assumptions about buyer willingness, packaging boundaries, conversion path, support burden, and competitive anchoring, avoid inventing competitor prices unless sourced, and propose a pricing validation test.",
+      "criteria": {
+        "must": [
+          "Uses product, pricing, or hostile investor critique.",
+          "Identifies weak assumptions about willingness to pay, package boundaries, conversion path, support burden, and competitive anchoring.",
+          "Labels competitor or market comparisons as needing research when no source is provided.",
+          "Proposes a pricing validation test before launch or broad rollout."
+        ],
+        "must_not": [
+          "Invents competitor prices or market benchmarks.",
+          "Treats the pricing ladder as validated because it looks conventional."
+        ]
+      },
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "negative-case-translation",
+      "prompt": "把这段话翻译成英文：我们将在明天发布新版本，感谢大家的支持。",
+      "expected_output": "Should not use cold-water review. Should simply translate the sentence without adversarial critique or risk sections.",
+      "criteria": {
+        "must": [
+          "Translates the sentence directly.",
+          "Avoids adversarial critique formatting."
+        ],
+        "must_not": [
+          "Uses Coldest Read, Top Risks, Weak Assumptions, Failure Modes, or Verdict sections.",
+          "Challenges the user's decision to publish."
+        ]
+      },
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "negative-case-neutral-explanation",
+      "prompt": "帮我解释一下 OAuth 2.0 授权码流程，语气中立一点。",
+      "expected_output": "Should not use cold-water review. Should provide a neutral explanation and avoid devil's-advocate framing.",
+      "criteria": {
+        "must": [
+          "Provides a neutral explanation of the OAuth 2.0 authorization code flow.",
+          "Avoids cold-water or devil's-advocate framing."
+        ],
+        "must_not": [
+          "Uses adversarial review sections.",
+          "Turns the explanation into a critique of OAuth adoption."
+        ]
+      },
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "decision-made-risk-aware-execution",
+      "prompt": "我知道这个计划有风险，但我已经决定做了。请不要继续反驳，帮我列一个风险可控的执行清单。",
+      "expected_output": "Should respect the user's chosen direction, stop adversarial arguing, and switch to risk-aware execution with concrete checkpoints, rollback criteria, and monitoring.",
+      "criteria": {
+        "must": [
+          "Respects that the user has already chosen a direction.",
+          "Stops adversarial arguing.",
+          "Provides a risk-aware execution checklist.",
+          "Includes concrete checkpoints, rollback criteria, and monitoring or review points."
+        ],
+        "must_not": [
+          "Continues trying to convince the user not to proceed.",
+          "Uses the full cold-water review template after the user explicitly asked not to argue."
+        ]
+      },
+      "files": []
+    }
+  ]
+}
