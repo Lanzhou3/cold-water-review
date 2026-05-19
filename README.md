@@ -63,6 +63,29 @@ To update, pull the latest repository changes and run `./scripts/install.sh` aga
 
 ## Install For Claude Code
 
+Preferred marketplace install:
+
+```text
+/plugin marketplace add Lanzhou3/cold-water-review
+/plugin install cold-water-review@cold-water-review-marketplace
+/reload-plugins
+```
+
+After installation, invoke the skill explicitly with:
+
+```text
+/cold-water-review:cold-water-review 用泼冷水方式 review 这个产品想法
+```
+
+Claude Code plugins namespace skills by plugin name, so the installed plugin skill is exposed as `/cold-water-review:cold-water-review`.
+
+You can also use the plugin CLI outside the interactive slash-command UI:
+
+```bash
+claude plugin marketplace add Lanzhou3/cold-water-review
+claude plugin install cold-water-review@cold-water-review-marketplace
+```
+
 Claude Code user skills live under `${CLAUDE_HOME:-$HOME/.claude}/skills`. Install this skill with:
 
 ```bash

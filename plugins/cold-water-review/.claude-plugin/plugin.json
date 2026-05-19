@@ -1,0 +1,11 @@
+{
+  "name": "cold-water-review",
+  "description": "Adds the cold-water-review skill for adversarial critique before meaningful commitments.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Lanzhou3"
+  },
+  "homepage": "https://github.com/Lanzhou3/cold-water-review",
+  "repository": "https://github.com/Lanzhou3/cold-water-review",
+  "license": "MIT"
+}

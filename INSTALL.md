@@ -46,7 +46,32 @@ Copy-Item SKILL.md, README.md, INSTALL.md, LICENSE, CONTRIBUTING.md -Destination
 Copy-Item examples, evals -Recurse -Destination $Dest
 ```
 
-## Claude Code Option A: Install Script
+## Claude Code Option A: Marketplace Install
+
+Inside Claude Code:
+
+```text
+/plugin marketplace add Lanzhou3/cold-water-review
+/plugin install cold-water-review@cold-water-review-marketplace
+/reload-plugins
+```
+
+Then invoke the installed plugin skill with:
+
+```text
+/cold-water-review:cold-water-review 用泼冷水方式 review 这个产品想法
+```
+
+From a shell:
+
+```bash
+claude plugin marketplace add Lanzhou3/cold-water-review
+claude plugin install cold-water-review@cold-water-review-marketplace
+```
+
+Claude Code plugins namespace skills by plugin name, so this marketplace install exposes `/cold-water-review:cold-water-review`.
+
+## Claude Code Option B: User Skill Install Script
 
 ```bash
 ./scripts/install-claude.sh
@@ -54,7 +79,7 @@ Copy-Item examples, evals -Recurse -Destination $Dest
 
 The Claude Code script installs into `${CLAUDE_HOME:-$HOME/.claude}/skills/cold-water-review` and replaces any previous `cold-water-review` installation.
 
-## Claude Code Option B: Manual POSIX Install
+## Claude Code Option C: Manual POSIX User Skill Install
 
 ```bash
 dest="${CLAUDE_HOME:-$HOME/.claude}/skills/cold-water-review"
@@ -64,7 +89,7 @@ cp SKILL.md README.md INSTALL.md LICENSE CONTRIBUTING.md "$dest/"
 cp -R examples evals "$dest/"
 ```
 
-## Claude Code Option C: Manual PowerShell Install
+## Claude Code Option D: Manual PowerShell User Skill Install
 
 ```powershell
 $ClaudeHome = if ($env:CLAUDE_HOME) { $env:CLAUDE_HOME } else { Join-Path $HOME ".claude" }
@@ -89,7 +114,13 @@ Be a devil's advocate and pressure-test this plan
 
 ## Activate In Claude Code
 
-Restart Claude Code after installing. Then either ask naturally for a cold-water review or invoke the skill explicitly:
+If installed through the plugin marketplace, run `/reload-plugins`, then invoke:
+
+```text
+/cold-water-review:cold-water-review 用泼冷水方式 review 这个产品想法
+```
+
+If installed as a direct user skill under `~/.claude/skills`, restart Claude Code. Then either ask naturally for a cold-water review or invoke the skill explicitly:
 
 ```text
 /cold-water-review 用泼冷水方式 review 这个产品想法

@@ -11,6 +11,8 @@ if ! command -v jq >/dev/null 2>&1; then
 fi
 
 jq empty evals/evals.json
+jq empty .claude-plugin/marketplace.json
+jq empty plugins/cold-water-review/.claude-plugin/plugin.json
 jq -e '
   .skill_name == "cold-water-review"
   and (.evals | type == "array" and length > 0)
@@ -21,6 +23,16 @@ jq -e '
       and (.type | type == "string" and length > 0)
       and (.description | type == "string" and length > 0)))
 ' evals/evals.json >/dev/null
+jq -e '
+  .name == "cold-water-review-marketplace"
+  and (.plugins | type == "array" and length == 1)
+  and .plugins[0].name == "cold-water-review"
+  and .plugins[0].source == "./plugins/cold-water-review"
+' .claude-plugin/marketplace.json >/dev/null
+jq -e '
+  .name == "cold-water-review"
+  and .license == "MIT"
+' plugins/cold-water-review/.claude-plugin/plugin.json >/dev/null
 
 if command -v ruby >/dev/null 2>&1; then
   ruby -e 'require "yaml"; text = File.read("SKILL.md"); match = text.match(/\A---\n(.*?)\n---\n/m) or abort("missing YAML frontmatter"); data = YAML.safe_load(match[1], permitted_classes: [], aliases: false); abort("frontmatter missing name") unless data["name"].to_s.strip != ""; abort("frontmatter missing description") unless data["description"].to_s.strip != ""'
@@ -42,6 +54,13 @@ fi
 sh -n scripts/install.sh
 sh -n scripts/install-claude.sh
 sh -n scripts/check.sh
+
+cmp -s SKILL.md plugins/cold-water-review/skills/cold-water-review/SKILL.md
+
+if command -v claude >/dev/null 2>&1; then
+  claude plugin validate . >/dev/null
+  claude plugin validate plugins/cold-water-review >/dev/null
+fi
 
 tmp_home=${TMPDIR:-/tmp}/cold-water-review-check-home.$$
 tmp_claude_home=${TMPDIR:-/tmp}/cold-water-review-check-claude-home.$$
@@ -85,7 +104,7 @@ if find "$claude_installed" \( -name .git -o -name .codex -o -name .agents -o -n
   exit 1
 fi
 
-if find README.md INSTALL.md SKILL.md CONTRIBUTING.md evals examples scripts -type f ! -path scripts/check.sh -exec grep -n -F "$repo_dir" {} + | grep . >/dev/null; then
+if find README.md INSTALL.md SKILL.md CONTRIBUTING.md evals examples scripts .claude-plugin plugins .github -type f ! -path scripts/check.sh -exec grep -n -F "$repo_dir" {} + | grep . >/dev/null; then
   echo "Found current local repository path in publishable files" >&2
   exit 1
 fi
@@ -95,7 +114,7 @@ todo_marker="TO""DO"
 fixme_marker="FIX""ME"
 marker_pattern="$gh_placeholder|$todo_marker|$fixme_marker"
 
-if find README.md INSTALL.md SKILL.md CONTRIBUTING.md evals examples scripts -type f ! -path scripts/check.sh -exec grep -n -E "$marker_pattern" {} + | grep . >/dev/null; then
+if find README.md INSTALL.md SKILL.md CONTRIBUTING.md evals examples scripts .claude-plugin plugins .github -type f ! -path scripts/check.sh -exec grep -n -E "$marker_pattern" {} + | grep . >/dev/null; then
   echo "Found placeholder or unresolved work marker" >&2
   exit 1
 fi

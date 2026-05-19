@@ -1,0 +1,33 @@
+{
+  "name": "cold-water-review-marketplace",
+  "description": "Marketplace for the cold-water-review Claude Code plugin.",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Lanzhou3"
+  },
+  "plugins": [
+    {
+      "name": "cold-water-review",
+      "displayName": "Cold Water Review",
+      "description": "Adversarial cold-water review before meaningful commitments.",
+      "version": "1.0.0",
+      "source": "./plugins/cold-water-review",
+      "homepage": "https://github.com/Lanzhou3/cold-water-review",
+      "repository": "https://github.com/Lanzhou3/cold-water-review",
+      "license": "MIT",
+      "category": "productivity",
+      "tags": [
+        "skill",
+        "review",
+        "critique",
+        "decision-making"
+      ],
+      "keywords": [
+        "cold-water-review",
+        "devil's advocate",
+        "pressure test",
+        "requirements"
+      ]
+    }
+  ]
+}

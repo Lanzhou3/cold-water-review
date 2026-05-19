@@ -23,6 +23,7 @@ Before opening a pull request:
 5. Attach a completed copy of `evals/results-template.md` to the pull request or summarize the same fields in the PR body when the change affects trigger behavior, output format, or review modes.
 6. Confirm `INSTALL.md` still works without machine-specific paths and that both Codex and Claude Code installers avoid copying `.git`, `.codex`, `.agents`, or scratch files into the installed skill.
 7. If model-output evaluation cannot be run because of local policy, state that explicitly and include the local checks that were run instead.
+8. Keep the root `SKILL.md` and `plugins/cold-water-review/skills/cold-water-review/SKILL.md` in sync; `./scripts/check.sh` enforces this for Claude Code marketplace distribution.
 
 At minimum, run:
 

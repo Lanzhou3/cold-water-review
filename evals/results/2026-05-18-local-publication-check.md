@@ -11,8 +11,8 @@
 
 ## Summary
 
-- Total local checks: 10
-- Passed: 10
+- Total local checks: 13
+- Passed: 13
 - Failed: 0
 - Blocked: 1
 
@@ -21,6 +21,10 @@
 | Check | Result | Evidence |
 | --- | --- | --- |
 | `evals/evals.json` parses as JSON | Pass | `jq empty evals/evals.json` exited 0 |
+| Claude Code marketplace manifest parses as JSON | Pass | `jq empty .claude-plugin/marketplace.json` exited 0 |
+| Claude Code plugin manifest parses as JSON | Pass | `jq empty plugins/cold-water-review/.claude-plugin/plugin.json` exited 0 |
+| Claude Code marketplace validates | Pass | `claude plugin validate .` exited 0 |
+| Claude Code plugin validates | Pass | `claude plugin validate plugins/cold-water-review` exited 0 |
 | `SKILL.md` frontmatter parses as YAML | Pass | Ruby YAML parser loaded the frontmatter successfully |
 | Install script parses as shell | Pass | `sh -n scripts/install.sh` exited 0 |
 | Check script parses as shell | Pass | `sh -n scripts/check.sh` exited 0 |
