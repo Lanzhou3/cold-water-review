@@ -40,17 +40,22 @@ else
 fi
 
 sh -n scripts/install.sh
+sh -n scripts/install-claude.sh
 sh -n scripts/check.sh
 
 tmp_home=${TMPDIR:-/tmp}/cold-water-review-check-home.$$
+tmp_claude_home=${TMPDIR:-/tmp}/cold-water-review-check-claude-home.$$
 cleanup() {
   rm -rf "$tmp_home"
+  rm -rf "$tmp_claude_home"
 }
 trap cleanup EXIT INT TERM
 
 CODEX_HOME="$tmp_home" ./scripts/install.sh >/dev/null
+CLAUDE_HOME="$tmp_claude_home" ./scripts/install-claude.sh >/dev/null
 
 installed="$tmp_home/skills/cold-water-review"
+claude_installed="$tmp_claude_home/skills/cold-water-review"
 test -f "$installed/SKILL.md"
 test -f "$installed/README.md"
 test -f "$installed/INSTALL.md"
@@ -60,9 +65,23 @@ test -f "$installed/examples/prompts.md"
 test -f "$installed/evals/evals.json"
 test -f "$installed/evals/README.md"
 test -f "$installed/evals/results-template.md"
+test -f "$claude_installed/SKILL.md"
+test -f "$claude_installed/README.md"
+test -f "$claude_installed/INSTALL.md"
+test -f "$claude_installed/LICENSE"
+test -f "$claude_installed/CONTRIBUTING.md"
+test -f "$claude_installed/examples/prompts.md"
+test -f "$claude_installed/evals/evals.json"
+test -f "$claude_installed/evals/README.md"
+test -f "$claude_installed/evals/results-template.md"
 
 if find "$installed" \( -name .git -o -name .codex -o -name .agents -o -name '*.log' \) | grep . >/dev/null; then
   echo "Install contains ignored local state" >&2
+  exit 1
+fi
+
+if find "$claude_installed" \( -name .git -o -name .codex -o -name .agents -o -name '*.log' \) | grep . >/dev/null; then
+  echo "Claude Code install contains ignored local state" >&2
   exit 1
 fi
 

@@ -11,8 +11,8 @@
 
 ## Summary
 
-- Total local checks: 8
-- Passed: 8
+- Total local checks: 10
+- Passed: 10
 - Failed: 0
 - Blocked: 1
 
@@ -25,7 +25,9 @@
 | Install script parses as shell | Pass | `sh -n scripts/install.sh` exited 0 |
 | Check script parses as shell | Pass | `sh -n scripts/check.sh` exited 0 |
 | Clean install succeeds | Pass | `CODEX_HOME=<temporary-check-home> ./scripts/install.sh` exited 0 |
+| Claude Code clean install succeeds | Pass | `CLAUDE_HOME=<temporary-check-home> ./scripts/install-claude.sh` exited 0 |
 | Install output contains required skill files | Pass | Installed tree contained `SKILL.md`, docs, examples, and eval resources |
+| Claude Code install output contains required skill files | Pass | Installed tree contained `SKILL.md`, docs, examples, and eval resources |
 | Install output excludes local state | Pass | No `.git`, `.codex`, `.agents`, or `*.log` files were present in installed tree |
 | Staged publication files pass Git whitespace check | Pass | `git diff --cached --check` equivalent against the staging index exited 0 |
 

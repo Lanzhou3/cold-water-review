@@ -21,7 +21,7 @@ Before opening a pull request:
 3. Add or update cases in `evals/evals.json` for trigger changes, non-trigger cases, or mode-selection changes.
 4. Run the manual evaluation process in `evals/README.md`.
 5. Attach a completed copy of `evals/results-template.md` to the pull request or summarize the same fields in the PR body when the change affects trigger behavior, output format, or review modes.
-6. Confirm `INSTALL.md` still works without machine-specific paths and does not copy `.git`, `.codex`, `.agents`, or scratch files into the installed skill.
+6. Confirm `INSTALL.md` still works without machine-specific paths and that both Codex and Claude Code installers avoid copying `.git`, `.codex`, `.agents`, or scratch files into the installed skill.
 7. If model-output evaluation cannot be run because of local policy, state that explicitly and include the local checks that were run instead.
 
 At minimum, run:

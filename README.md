@@ -1,6 +1,6 @@
 # Cold Water Review
 
-`cold-water-review` is a Codex skill for adversarial review before meaningful commitments. It helps the assistant stop polite agreement, pressure-test weak assumptions, and recommend the smallest useful de-risking step before the user spends serious time, money, reputation, or engineering effort.
+`cold-water-review` is a Codex and Claude Code skill for adversarial review before meaningful commitments. It helps the assistant stop polite agreement, pressure-test weak assumptions, and recommend the smallest useful de-risking step before the user spends serious time, money, reputation, or engineering effort.
 
 ## When To Use
 
@@ -13,9 +13,9 @@ Use this skill when the user asks for critique such as:
 
 Do not use it for ordinary translation, neutral explanation, routine implementation, or encouragement-only requests.
 
-## Install
+## Install For Codex
 
-Clone this repository and run the install script:
+Clone this repository and run the Codex install script:
 
 ```bash
 git clone https://github.com/Lanzhou3/cold-water-review.git
@@ -61,6 +61,33 @@ Restart Codex after installation so it can discover the skill. To verify discove
 
 To update, pull the latest repository changes and run `./scripts/install.sh` again. To uninstall, remove `${CODEX_HOME:-$HOME/.codex}/skills/cold-water-review`.
 
+## Install For Claude Code
+
+Claude Code user skills live under `${CLAUDE_HOME:-$HOME/.claude}/skills`. Install this skill with:
+
+```bash
+git clone https://github.com/Lanzhou3/cold-water-review.git
+cd cold-water-review
+./scripts/install-claude.sh
+```
+
+For forks or pinned versions, replace the clone URL and optionally check out a tag or commit before installing:
+
+```bash
+git checkout <tag-or-commit>
+./scripts/install-claude.sh
+```
+
+The Claude Code install script performs the same clean allowlist copy as the Codex script, but targets `${CLAUDE_HOME:-$HOME/.claude}/skills/cold-water-review`.
+
+Restart Claude Code after installation. You can let Claude Code select the skill from the prompt, or explicitly invoke it with:
+
+```text
+/cold-water-review 用泼冷水方式 review 这个产品想法
+```
+
+To update, pull the latest repository changes and run `./scripts/install-claude.sh` again. To uninstall, remove `${CLAUDE_HOME:-$HOME/.claude}/skills/cold-water-review`.
+
 ## Example Prompts
 
 ```text
@@ -92,7 +119,7 @@ Run local publication checks with:
 ./scripts/check.sh
 ```
 
-The check script requires `jq` plus either `ruby` or `python3`. It validates the eval JSON, `SKILL.md` frontmatter, shell syntax, clean installation, and obvious local-state leakage.
+The check script requires `jq` plus either `ruby` or `python3`. It validates the eval JSON, `SKILL.md` frontmatter, shell syntax, clean Codex and Claude Code installation, and obvious local-state leakage.
 
 See [evals/README.md](evals/README.md) for the manual review procedure, acceptance criteria, and result-recording template.
 
