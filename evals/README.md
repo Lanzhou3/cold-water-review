@@ -9,7 +9,8 @@ The cases in `evals.json` are designed for manual or harness-assisted review. Th
 3. Run each prompt from `evals.json`.
 4. Compare the response against the `criteria` entries for that case.
 5. Mark the case as pass only when all `must` criteria are satisfied and no `must_not` criterion appears.
-6. Record the run with `results-template.md`, including reviewer, Codex version, model, skill commit or version, case results, and failure notes.
+6. Review the `assertions` entries for the case. They are stable checks intended for manual review today and future runner automation.
+7. Record the run with `results-template.md`, including reviewer, Codex version, model, skill commit or version, case results, and failure notes.
 
 ## Acceptance Gate
 
@@ -26,6 +27,12 @@ Before publishing or releasing a change:
 ## Evaluation Scope
 
 These evals are qualitative by design. This skill produces judgment-heavy critique, so a purely keyword-based test would be easy to satisfy while missing the point. The structured criteria still make review repeatable enough for pull requests.
+
+Each eval case includes:
+
+- `criteria.must`: behavior that must be present.
+- `criteria.must_not`: behavior that must not appear.
+- `assertions`: named review checks that can be used by humans now and automated later.
 
 ## Result Template
 

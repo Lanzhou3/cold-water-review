@@ -30,6 +30,8 @@ At minimum, run:
 ./scripts/check.sh
 ```
 
+The same check runs in GitHub Actions on pull requests and pushes to `main`.
+
 ## Pull Request Expectations
 
 Each pull request should include:

@@ -1,0 +1,20 @@
+name: Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  local-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install check dependencies
+        run: sudo apt-get update && sudo apt-get install -y jq ruby
+
+      - name: Run local publication checks
+        run: ./scripts/check.sh

@@ -9,6 +9,12 @@ git clone https://github.com/Lanzhou3/cold-water-review.git
 cd cold-water-review
 ```
 
+For a fork, replace the clone URL with your fork URL. For a pinned install, check out a tag or commit before installing:
+
+```bash
+git checkout <tag-or-commit>
+```
+
 ## Option A: Install Script
 
 ```bash
@@ -16,6 +22,8 @@ cd cold-water-review
 ```
 
 The script performs a clean install by copying only the files required by the skill. It replaces any previous `cold-water-review` installation and does not copy `.git`, local agent state, or scratch files.
+
+The install script uses POSIX shell utilities. The optional check script requires `jq` plus either `ruby` or `python3`.
 
 ## Option B: Manual POSIX Install
 

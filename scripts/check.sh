@@ -11,13 +11,33 @@ if ! command -v jq >/dev/null 2>&1; then
 fi
 
 jq empty evals/evals.json
+jq -e '
+  .skill_name == "cold-water-review"
+  and (.evals | type == "array" and length > 0)
+  and all(.evals[]; (.criteria.must | type == "array" and length > 0)
+    and (.criteria.must_not | type == "array")
+    and (.assertions | type == "array" and length > 0)
+    and all(.assertions[]; (.name | type == "string" and length > 0)
+      and (.type | type == "string" and length > 0)
+      and (.description | type == "string" and length > 0)))
+' evals/evals.json >/dev/null
 
-if ! command -v ruby >/dev/null 2>&1; then
-  echo "ruby is required to validate SKILL.md YAML frontmatter" >&2
+if command -v ruby >/dev/null 2>&1; then
+  ruby -e 'require "yaml"; text = File.read("SKILL.md"); match = text.match(/\A---\n(.*?)\n---\n/m) or abort("missing YAML frontmatter"); data = YAML.safe_load(match[1], permitted_classes: [], aliases: false); abort("frontmatter missing name") unless data["name"].to_s.strip != ""; abort("frontmatter missing description") unless data["description"].to_s.strip != ""'
+elif command -v python3 >/dev/null 2>&1; then
+  python3 -c 'import re, sys; text=open("SKILL.md", encoding="utf-8").read(); m=re.match(r"---\n(.*?)\n---\n", text, re.S); assert m, "missing YAML frontmatter"; lines=m.group(1).splitlines(); keys={}; current=None
+for line in lines:
+    if not line.strip() or line.startswith(" "):
+        continue
+    if ":" in line:
+        key, value = line.split(":", 1)
+        keys[key.strip()] = value.strip()
+assert keys.get("name"), "frontmatter missing name"
+assert "description" in keys, "frontmatter missing description"'
+else
+  echo "ruby or python3 is required to validate SKILL.md frontmatter" >&2
   exit 1
 fi
-
-ruby -e 'require "yaml"; text = File.read("SKILL.md"); match = text.match(/\A---\n(.*?)\n---\n/m) or abort("missing YAML frontmatter"); data = YAML.safe_load(match[1], permitted_classes: [], aliases: false); abort("frontmatter missing name") unless data["name"].to_s.strip != ""; abort("frontmatter missing description") unless data["description"].to_s.strip != ""'
 
 sh -n scripts/install.sh
 sh -n scripts/check.sh

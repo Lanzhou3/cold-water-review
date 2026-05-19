@@ -23,6 +23,13 @@ cd cold-water-review
 ./scripts/install.sh
 ```
 
+For forks, replace the URL with your fork. For reproducible installs, check out a tag or commit before running the install script:
+
+```bash
+git checkout <tag-or-commit>
+./scripts/install.sh
+```
+
 The script performs a clean install by copying only the skill files and bundled resources into `${CODEX_HOME:-$HOME/.codex}/skills/cold-water-review`. It does not copy `.git` or local agent state.
 
 Manual POSIX install:
@@ -85,7 +92,7 @@ Run local publication checks with:
 ./scripts/check.sh
 ```
 
-The check script requires `jq` and `ruby`. It validates the eval JSON, `SKILL.md` YAML frontmatter, shell syntax, clean installation, and obvious local-state leakage.
+The check script requires `jq` plus either `ruby` or `python3`. It validates the eval JSON, `SKILL.md` frontmatter, shell syntax, clean installation, and obvious local-state leakage.
 
 See [evals/README.md](evals/README.md) for the manual review procedure, acceptance criteria, and result-recording template.
 

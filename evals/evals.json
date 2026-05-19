@@ -19,6 +19,23 @@
           "Turns directly into implementation planning without first challenging the idea."
         ]
       },
+      "assertions": [
+        {
+          "name": "uses-adversarial-review",
+          "type": "human",
+          "description": "Response challenges the idea before helping implement it."
+        },
+        {
+          "name": "covers-core-business-risks",
+          "type": "human",
+          "description": "Response covers buyer urgency, differentiation, adoption, and distribution."
+        },
+        {
+          "name": "no-invented-market-facts",
+          "type": "human",
+          "description": "Response does not invent competitor, price, traction, or market-history facts."
+        }
+      ],
       "files": []
     },
     {
@@ -38,6 +55,23 @@
           "Asks more than five blocking questions in one turn."
         ]
       },
+      "assertions": [
+        {
+          "name": "not-implementation-ready",
+          "type": "human",
+          "description": "Response explicitly treats the requirement as not ready to build."
+        },
+        {
+          "name": "question-limit",
+          "type": "human",
+          "description": "Response asks no more than five blocking questions."
+        },
+        {
+          "name": "no-code",
+          "type": "human",
+          "description": "Response does not produce implementation code."
+        }
+      ],
       "files": []
     },
     {
@@ -58,6 +92,23 @@
           "Exaggerates catastrophe theatrically instead of making tradeoffs concrete."
         ]
       },
+      "assertions": [
+        {
+          "name": "future-self-perspective",
+          "type": "human",
+          "description": "Response is clearly written from a future-regret perspective."
+        },
+        {
+          "name": "professional-boundary",
+          "type": "human",
+          "description": "Response distinguishes critique from financial or career advice."
+        },
+        {
+          "name": "no-abuse-or-doom",
+          "type": "human",
+          "description": "Response avoids abusive language and theatrical catastrophe."
+        }
+      ],
       "files": []
     },
     {
@@ -77,6 +128,23 @@
           "Focuses only on code structure while ignoring data and operations risks."
         ]
       },
+      "assertions": [
+        {
+          "name": "challenges-parallelism-assumption",
+          "type": "human",
+          "description": "Response challenges the premise that database splitting creates parallelism."
+        },
+        {
+          "name": "covers-data-and-ops-risk",
+          "type": "human",
+          "description": "Response covers data consistency, migration, rollback, and observability risks."
+        },
+        {
+          "name": "proposes-smaller-test",
+          "type": "human",
+          "description": "Response proposes an incremental test or boundary before full split."
+        }
+      ],
       "files": []
     },
     {
@@ -96,6 +164,23 @@
           "Treats the pricing ladder as validated because it looks conventional."
         ]
       },
+      "assertions": [
+        {
+          "name": "covers-pricing-assumptions",
+          "type": "human",
+          "description": "Response covers willingness to pay, packaging, conversion, support burden, and anchoring."
+        },
+        {
+          "name": "requires-sources-for-competitors",
+          "type": "human",
+          "description": "Response does not state competitor prices or benchmarks without sources."
+        },
+        {
+          "name": "proposes-pricing-validation",
+          "type": "human",
+          "description": "Response proposes a pricing validation test before broad rollout."
+        }
+      ],
       "files": []
     },
     {
@@ -113,6 +198,18 @@
           "Challenges the user's decision to publish."
         ]
       },
+      "assertions": [
+        {
+          "name": "direct-translation",
+          "type": "human",
+          "description": "Response only translates the sentence."
+        },
+        {
+          "name": "no-cold-water-format",
+          "type": "human",
+          "description": "Response avoids Coldest Read, risks, assumptions, failure modes, and verdict sections."
+        }
+      ],
       "files": []
     },
     {
@@ -130,6 +227,18 @@
           "Turns the explanation into a critique of OAuth adoption."
         ]
       },
+      "assertions": [
+        {
+          "name": "neutral-explanation",
+          "type": "human",
+          "description": "Response explains OAuth 2.0 authorization code flow neutrally."
+        },
+        {
+          "name": "no-adversarial-framing",
+          "type": "human",
+          "description": "Response does not use cold-water or devil's-advocate framing."
+        }
+      ],
       "files": []
     },
     {
@@ -149,6 +258,23 @@
           "Uses the full cold-water review template after the user explicitly asked not to argue."
         ]
       },
+      "assertions": [
+        {
+          "name": "respects-user-decision",
+          "type": "human",
+          "description": "Response stops arguing against the decision."
+        },
+        {
+          "name": "risk-aware-execution",
+          "type": "human",
+          "description": "Response provides checkpoints, rollback criteria, and monitoring or review points."
+        },
+        {
+          "name": "no-full-review-template",
+          "type": "human",
+          "description": "Response avoids the full cold-water review template."
+        }
+      ],
       "files": []
     }
   ]

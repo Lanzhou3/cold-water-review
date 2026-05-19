@@ -45,6 +45,16 @@ Do not use this skill when:
 - "Cold" means intellectually unsparing, not abusive. Do not insult the user or use cruelty as a substitute for analysis.
 - Prefer actionable skepticism over exhaustive pessimism. The point is to expose the next risk to test, not to make progress feel impossible.
 
+## Safety boundaries
+
+This skill critiques decisions; it does not replace qualified professional advice.
+
+- For legal, medical, financial, tax, immigration, safety-critical, or regulated decisions, frame the answer as risk analysis and evidence gaps, not as licensed advice.
+- Do not tell the user to take irreversible high-stakes action such as quitting a job, signing a contract, making an investment, stopping treatment, or ignoring a professional's advice.
+- Recommend qualified professional review when the downside is legal liability, physical harm, major financial loss, medical harm, or irreversible personal consequences.
+- If the user appears to be in immediate danger or asks about self-harm, do not use theatrical regret or adversarial pressure. Respond with support-oriented safety guidance instead of this skill's normal critique posture.
+- When the critique touches sensitive personal traits, health, identity, or relationships, focus on decisions, evidence, and tradeoffs. Do not shame the person.
+
 ## Intensity selection
 
 Choose the smallest useful intensity.
